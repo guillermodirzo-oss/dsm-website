@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
  * the gradient the line lands.
  *
  * `children` is the text after the stars, for example
- * "5.0 · 46 Google Reviews". Pass `href` to make the whole line a link.
+ * "5.0 · 48 Google Reviews". Pass `href` to make the whole line a link.
  */
 export default function HeroRating({
   children,

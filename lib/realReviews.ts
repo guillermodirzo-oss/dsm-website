@@ -173,7 +173,7 @@ export const REAL_REVIEWS: RealReview[] = [
 ];
 
 /** Live Google review count, verified 2026-07-28. */
-export const REVIEW_COUNT = 46;
+export const REVIEW_COUNT = 48;
 
 /** Live Google rating, verified 2026-07-28. */
 export const REVIEW_RATING = "5.0";

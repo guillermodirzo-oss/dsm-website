@@ -9,7 +9,7 @@
 - **Phone:** (815) 246-2113
 - **Hours:** Monday to Sunday, 7am to 9pm. Online booking is available 24 hours at /book.
 - **Satisfaction guarantee:** 48 hours
-- **Rating:** 5.0 from 46 Google reviews
+- **Rating:** 5.0 from 48 Google reviews
 - **Insurance:** Insured and bonded. Not licensed. Never claim a license. No insurance claim since 2020. The label on badges, pills, trust bars and card titles is "Insured & Bonded", never "Fully Insured".
 - **Team:** Recurring clients get the SAME TEAM every visit (a team, not one cleaner). Never write "same cleaner" or "your cleaner". Cleaners are background-checked and drug tested. Cleaners are trained. There is NO certification: never call them "certified".
 - **Products:** Regular cleans use DSM's standard products. Eco-friendly, non-toxic products are used only when the customer adds the "Eco-Friendly Green Products" add-on (owner, October 2026): $30 per clean on one-time standard, deep and move-in/move-out cleans, $15 per visit on recurring plans (weekly, every two weeks, monthly). Both prices live in `lib/addOns.ts`. The eco products are NOT certified by anyone: never say "certified safe". Never claim DSM's products are safe for kids and pets.
@@ -209,7 +209,7 @@ Never change form payloads, guards or the Step 1 partial capture. Never send tes
 ## SEO Rules: Never Break These
 1. Never add "| DSM Cleaning Solutions" at the page level. The root layout's title template adds it. Two exceptions use absolute titles with no brand, 60 characters or fewer: city pages build theirs in `lib/seoTitles.ts` ("{Service} {City} IL | From {price} | {rating} Stars", or "Maid Service {City} IL | Weekly From {price} | {rating} Stars" on the recurring pages), and blog posts use their `metaTitle`.
 2. Schema address is always 402 Tallman Ave, Romeoville, IL 60446, coordinates 41.6336, -88.0904 (the Google Business Profile pin). Never Plainfield.
-3. Review count is 46 and rating 5.0 everywhere. Read them from REVIEW_COUNT and REVIEW_RATING; never type them by hand.
+3. Review count is 48 and rating 5.0 everywhere. Read them from REVIEW_COUNT and REVIEW_RATING; never type them by hand.
 4. Schema hours are Monday through Sunday, opens "07:00", closes "21:00". Visible hours read "7am to 9pm".
 5. Satisfaction guarantee is always 48 hours. Never 24 or 72, and never "100% satisfaction guarantee": write "48-hour satisfaction guarantee".
 6. Prices in schema must match page copy. Both come from `lib/pricing.ts`.

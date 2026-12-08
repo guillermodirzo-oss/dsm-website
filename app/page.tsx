@@ -321,8 +321,8 @@ export default function HomePage() {
           <div className="text-center mb-8 md:mb-12">
             <p className="text-brand-green font-semibold text-sm uppercase tracking-widest mb-3">Real Google Reviews</p>
             <h2 className="section-heading text-3xl md:text-5xl">What Our Customers Say</h2>
-            <Link href="/reviews" className="inline-flex items-center justify-center gap-2 mt-3 hover:opacity-80 transition-opacity">
-              <span className="text-yellow-400 text-2xl">★★★★★</span>
+            <Link href="/reviews" className="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 mt-3 hover:opacity-80 transition-opacity">
+              <span className="text-yellow-400 text-2xl leading-none tracking-wider">★★★★★</span>
               <span className="text-gray-500 font-medium">{REVIEW_RATING} average from {REVIEW_COUNT} Google reviews</span>
             </Link>
           </div>
