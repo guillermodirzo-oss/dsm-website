@@ -65,7 +65,10 @@ const MOVEOUT_FROM = formatPrice(startingPrice(MOVE_OUT_TIERS));
 export const metadata: Metadata = {
   // absolute: the root layout's title template would otherwise append the
   // brand a second time.
-  title: { absolute: `House Cleaning Romeoville & Plainfield IL | ${REVIEW_RATING} Stars | DSM` },
+  // Romeoville only (Dec 2026 test): the homepage is the Romeoville page
+  // (/romeoville-il redirects here) and splitting the title with Plainfield
+  // weakened both. Plainfield is targeted by /plainfield-il.
+  title: { absolute: `House Cleaning Romeoville IL | ${REVIEW_RATING} Stars, ${REVIEW_COUNT} Reviews | DSM` },
   // No promo code or end date here: offers expire, search snippets don't.
   description: `Romeoville house cleaning from ${STANDARD_FROM}. Rated ${REVIEW_RATING} by ${REVIEW_COUNT} local homeowners. Deep, move-out and recurring cleans. Book online in minutes.`,
   alternates: { canonical: "https://www.dsmcleaningsolutions.com" },
@@ -74,7 +77,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.dsmcleaningsolutions.com",
     siteName: "DSM Cleaning Solutions",
-    title: "DSM Cleaning Solutions | House Cleaning Romeoville & Plainfield IL",
+    title: "DSM Cleaning Solutions | House Cleaning Romeoville IL",
     description:
       "Professional house cleaning in Romeoville, Plainfield, Naperville & Bolingbrook IL. Family owned, insured and bonded, 5-star rated. Book online in minutes.",
     images: [
@@ -88,7 +91,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DSM Cleaning Solutions | House Cleaning Romeoville & Plainfield IL",
+    title: "DSM Cleaning Solutions | House Cleaning Romeoville IL",
     description:
       "Professional house cleaning in Romeoville, Plainfield, Naperville & Bolingbrook IL. Family owned & insured. Free estimate.",
     images: ["/hero-image.png"],

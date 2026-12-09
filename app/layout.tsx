@@ -22,11 +22,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.dsmcleaningsolutions.com"),
   title: {
-    default: "DSM Cleaning Solutions | House Cleaning Romeoville & Plainfield IL",
+    default: "DSM Cleaning Solutions | House Cleaning Romeoville IL",
     template: "%s | DSM Cleaning Solutions",
   },
   description:
-    "Professional house cleaning in Romeoville & Plainfield IL. Family-owned, fully insured. 5-star rated. Free estimates.",
+    `House cleaning in Romeoville IL and the southwest suburbs. Family owned, insured and bonded, rated ${REVIEW_RATING} by ${REVIEW_COUNT} Google reviewers.`,
   icons: {
     icon: [
       { url: "/icon.png", sizes: "512x512", type: "image/png" },
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.dsmcleaningsolutions.com",
     siteName: "DSM Cleaning Solutions",
-    title: "DSM Cleaning Solutions | House Cleaning Romeoville & Plainfield IL",
+    title: "DSM Cleaning Solutions | House Cleaning Romeoville IL",
     description:
-      "Professional house cleaning services in Romeoville, Plainfield, Naperville & Bolingbrook IL. Family owned, fully insured, 5-star rated. Free estimates.",
+      "Professional house cleaning services in Romeoville, Plainfield, Naperville & Bolingbrook IL. Family owned, insured and bonded, 5-star rated. Free estimates.",
     images: [
       {
         url: "/hero-image.png",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DSM Cleaning Solutions | House Cleaning Romeoville & Plainfield IL",
+    title: "DSM Cleaning Solutions | House Cleaning Romeoville IL",
     description:
       "Professional house cleaning in Romeoville, Plainfield, Naperville & Bolingbrook IL. Family owned & insured. Free estimates.",
     images: ["/hero-image.png"],

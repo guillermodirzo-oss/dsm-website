@@ -9,7 +9,8 @@ import Offer from "@/components/Offer";
 import { MOVEOUT_OFFER } from "@/lib/offers";
 import { MOVE_OUT_PRICING_COPY } from "@/lib/pricingCopy";
 import { GOOGLE_PROFILE_URL } from "@/lib/siteConstants";
-import { zipCodesPhrase, zipCodesShort } from "@/lib/cityData";
+import { zipCodesShort } from "@/lib/cityData";
+import { clientStoryForHub } from "@/lib/localProof";
 import { WORK_PHOTOS } from "@/lib/workPhotos";
 import ServiceVideoSection from "@/components/ServiceVideoSection";
 import { MOVEOUT_VIDEO } from "@/lib/serviceVideos";
@@ -22,12 +23,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: { absolute: moveOutCityTitle("Joliet") },
   description:
-    "Move-out cleaning in Joliet, IL. DSM Cleaning Solutions helps you get your deposit back. Fully insured, 48-hr guarantee. Free estimate.",
+    "Move-out cleaning in Joliet, IL, inside the fridge, oven and cabinets included. Family team 10 miles away in Romeoville. Insured and bonded.",
   alternates: { canonical: "https://www.dsmcleaningsolutions.com/move-out-cleaning-joliet-il" },
   openGraph: {
     title: moveOutCityTitle("Joliet"),
     description:
-      "Move-out cleaning in Joliet, IL. DSM Cleaning Solutions helps you get your deposit back. Fully insured, 48-hr guarantee. Free estimate.",
+      "Move-out cleaning in Joliet, IL, inside the fridge, oven and cabinets included. Family team 10 miles away in Romeoville. Insured and bonded.",
     url: "https://www.dsmcleaningsolutions.com/move-out-cleaning-joliet-il",
   },
   twitter: { card: "summary_large_image", title: moveOutCityTitle("Joliet"), images: ["/hero-image.png"] },
@@ -86,7 +87,7 @@ const serviceSchema = {
     containedInPlace: { "@type": "State", name: "Illinois" },
   },
   description:
-    "Move-out cleaning in Joliet, IL. DSM Cleaning Solutions helps you get your deposit back. Fully insured. Free estimate.",
+    "Move-out cleaning in Joliet, IL, inside the fridge, oven and cabinets included. Family team 10 miles away in Romeoville. Insured and bonded.",
 };
 
 const faqSchema = {
@@ -202,6 +203,8 @@ const trustBadges = [
 
 const reviews3 = pickReviews(3, 4);
 
+const JOLIET_STORY = clientStoryForHub("joliet-il");
+
 export default function MoveOutCleaningJolietPage() {
   return (
     <>
@@ -313,29 +316,38 @@ export default function MoveOutCleaningJolietPage() {
         </div>
       </section>
 
-      {/* INTRO */}
+      {/* JOLIET, CLOSE TO HOME: owner-confirmed Joliet facts (lib/cityHubs.ts), the Joliet
+          client story (lib/localProof.ts) and the Joliet deposit guide. Written for this
+          page only, so it doesn't read like the other move-out city pages. */}
       <section className="py-14 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="section-heading mb-6">Move-Out Cleaning in Joliet, IL: Built to Get Your Deposit Back</h2>
+          <h2 className="section-heading mb-6">Moving Out of a Joliet Home or Apartment</h2>
           <p className="text-gray-600 mb-4 leading-relaxed">
-            Move-out cleaning in Joliet, IL is one of DSM Cleaning Solutions&rsquo; most requested services.
-            Joliet renters across {zipCodesPhrase("Joliet")} trust us to deliver the kind of deep, comprehensive
-            clean that meets even the strictest landlord standards and maximizes the chance of getting
-            their full security deposit back.
+            We&apos;re a husband and wife business based in Romeoville, about 10 miles from Joliet. We clean
+            houses, townhomes and apartments in all five Joliet zip codes ({zipCodesShort("Joliet", "and")}),
+            and one of us is at every job.
           </p>
           <p className="text-gray-600 mb-4 leading-relaxed">
-            Our Joliet move-out cleaning isn&rsquo;t a surface-level wipe-down. We clean inside every
-            appliance, inside every cabinet, inside every closet, every corner that a landlord or
-            property manager is likely to inspect. The goal is simple: leave the property in better
-            condition than when you first moved in. DSM is based just 10 miles away in Romeoville,
-            so we can respond quickly and schedule around your move-out timeline.
+            A move-out clean is the one where the inside of everything counts: the fridge, the oven, the
+            cabinets and the dishwasher are all included. That&apos;s what a landlord or a buyer looks at first.
+            You don&apos;t need to be there. Leave a lockbox or a code and we&apos;ll text you photos when we&apos;re done.
           </p>
-          <p className="text-gray-600 leading-relaxed">
-            We also serve Joliet landlords and property managers who need reliable turnover cleaning
-            between tenants, and home sellers who want their property looking its absolute best before
-            listing. Whatever your reason for booking, DSM brings the same thorough standard to every
-            move-out job in Joliet.
+          <p className="text-gray-600 mb-4 leading-relaxed">
+            Renting in Joliet? Read{" "}
+            <Link href="/blog/how-to-get-security-deposit-back-joliet-il" className="text-orange-600 font-semibold hover:underline">
+              how to get your full security deposit back in Joliet
+            </Link>{" "}
+            before your walkthrough.
           </p>
+          {JOLIET_STORY && (
+            <div className="mt-6 rounded-2xl border border-orange-100 p-6" style={{ backgroundColor: "#FFF4EE" }}>
+              <p className="text-sm font-bold uppercase tracking-wide text-orange-600 mb-2">A Joliet home we know well</p>
+              <p className="text-gray-800 leading-relaxed mb-3">{JOLIET_STORY.story}</p>
+              <p className="text-sm">
+                <Link href="/joliet-il" className="text-orange-600 font-semibold hover:underline">All our Joliet services &rarr;</Link>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

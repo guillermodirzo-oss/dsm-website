@@ -9,19 +9,20 @@ import { DEEP_CLEANING_PRICING_COPY } from "@/lib/pricingCopy";
 import { GOOGLE_PROFILE_URL } from "@/lib/siteConstants";
 import { WORK_PHOTOS } from "@/lib/workPhotos";
 import { DEEP_CHECKLIST } from "@/lib/deepChecklist";
-import { zipCodesPhrase, zipCodesShort, zipLine } from "@/lib/cityData";
+import { zipCodesShort, zipLine } from "@/lib/cityData";
+import { clientStoryForHub } from "@/lib/localProof";
 import ServiceVideoSection from "@/components/ServiceVideoSection";
 import { DEEP_VIDEO } from "@/lib/serviceVideos";
 
 export const metadata: Metadata = {
   title: { absolute: deepCityTitle("Joliet") },
   description:
-    "Professional deep cleaning in Joliet, IL. DSM Cleaning Solutions: family owned and fully insured. 48-hr satisfaction guarantee. Free quote.",
+    "Deep cleaning in Joliet, IL from a family team 10 miles away in Romeoville. Insured and bonded, 48-hour satisfaction guarantee. See your price online.",
   alternates: { canonical: "https://www.dsmcleaningsolutions.com/deep-cleaning-joliet-il" },
   openGraph: {
     title: deepCityTitle("Joliet"),
     description:
-      "Professional deep cleaning in Joliet, IL. DSM Cleaning Solutions: family owned and fully insured. 48-hr satisfaction guarantee. Free quote.",
+      "Deep cleaning in Joliet, IL from a family team 10 miles away in Romeoville. Insured and bonded, 48-hour satisfaction guarantee. See your price online.",
     url: "https://www.dsmcleaningsolutions.com/deep-cleaning-joliet-il",
   },
   twitter: { card: "summary_large_image", title: deepCityTitle("Joliet"), images: ["/hero-image.png"] },
@@ -51,7 +52,7 @@ const faqs = [
   {
     question: "Is DSM Cleaning Solutions insured in Joliet, IL?",
     answer:
-      "Yes, DSM Cleaning Solutions is fully insured and bonded in Illinois, including all of Joliet. We carry liability insurance on every job so you can book with complete peace of mind.",
+      "Yes. DSM Cleaning Solutions is insured and bonded, and that covers every job in Joliet.",
   },
 ];
 
@@ -80,7 +81,7 @@ const serviceSchema = {
     containedInPlace: { "@type": "State", name: "Illinois" },
   },
   description:
-    "Professional deep cleaning in Joliet, IL (60431, 60432 & 60435). DSM Cleaning Solutions scrubs every surface, grout line & appliance. Free estimate. (815) 246-2113.",
+    `Deep cleaning in Joliet, IL (${zipCodesShort("Joliet")}). Baseboards, grout, under the furniture and the stovetop, from a family team based in Romeoville.`,
 };
 
 const faqSchema = {
@@ -106,6 +107,8 @@ const breadcrumbSchema = {
 // The deep cleaning checklist is shared by every deep cleaning page. See
 // lib/deepChecklist.ts. Never type a checklist into this page.
 const checklist = DEEP_CHECKLIST;
+
+const JOLIET_STORY = clientStoryForHub("joliet-il");
 
 export default function DeepCleaningJolietPage() {
   return (
@@ -199,25 +202,36 @@ export default function DeepCleaningJolietPage() {
       {/* VIDEO: the deep cleaning sales video (lib/serviceVideos.tsx), shared by every deep cleaning page. */}
       <ServiceVideoSection video={DEEP_VIDEO} kicker="Joliet Deep Cleaning" heading="What a Deep Clean Adds, in Under a Minute" />
 
-      {/* SEO CONTENT */}
+      {/* JOLIET, CLOSE TO HOME: owner-confirmed Joliet facts (lib/cityHubs.ts) and the
+          Joliet client story (lib/localProof.ts). Written for this page only, so it
+          doesn't read like the other deep cleaning city pages with the name swapped. */}
       <section className="py-14 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Professional Deep Cleaning Services in Joliet, IL</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Deep Cleaning in Joliet From a Team 10 Miles Away</h2>
           <p className="text-gray-600 mb-4 leading-relaxed">
-            Deep cleaning in Joliet, IL is what we do. DSM Cleaning Solutions brings the same
-            detail-focused approach to every home we serve. Our team covers {zipCodesPhrase("Joliet")} with
-            a thorough clean that goes well beyond your regular maintenance routine.
+            We&apos;re a husband and wife business based in Romeoville, about 10 miles from Joliet. We clean
+            houses, townhomes and apartments in all five Joliet zip codes ({zipCodesShort("Joliet", "and")}),
+            and one of us is at every job.
           </p>
           <p className="text-gray-600 mb-4 leading-relaxed">
-            Joliet families choose DSM because we treat every home like our own. We&apos;re not a
-            national franchise. We&apos;re a family-owned business based in the southwest suburbs. From
-            degreasing the kitchen hood vent to scrubbing grout lines in your master shower, nothing
-            gets overlooked.
+            A deep clean is the catch-up visit. On top of a regular clean we do the baseboards, doors and door
+            frames, scrub the grout, vacuum under and behind the furniture, clean the inside window glass and the
+            light fixtures, and degrease the stovetop, hood vent and burners. You see your exact price online
+            before you book, and you pay on cleaning day.
           </p>
-          <p className="text-gray-600 leading-relaxed">
-            Getting ready for spring, cleaning up before guests arrive, or just want a real clean after
-            months of normal use? Our Joliet deep cleaning service gets it done.
-          </p>
+          {JOLIET_STORY && (
+            <div className="mt-6 rounded-2xl border border-orange-100 p-6" style={{ backgroundColor: "#FFF4EE" }}>
+              <p className="text-sm font-bold uppercase tracking-wide text-orange-600 mb-2">A Joliet home we know well</p>
+              <p className="text-gray-800 leading-relaxed mb-3">{JOLIET_STORY.story}</p>
+              <p className="text-gray-600 text-sm mb-3">{JOLIET_STORY.priceLine}</p>
+              <p className="text-sm">
+                {JOLIET_STORY.links.map((l) => (
+                  <Link key={l.href} href={l.href} className="text-orange-600 font-semibold hover:underline mr-4">{l.label} &rarr;</Link>
+                ))}
+                <Link href="/joliet-il" className="text-orange-600 font-semibold hover:underline">All our Joliet services &rarr;</Link>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -258,7 +272,7 @@ export default function DeepCleaningJolietPage() {
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </div>
               <h3 className="font-bold text-gray-900 text-base mb-2">Your Home Is Protected</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">Fully insured, bonded, and background-checked. If anything goes wrong you&apos;re covered. Since 2020 we&apos;ve never had a claim.</p>
+              <p className="text-gray-600 text-sm leading-relaxed">Insured and bonded, and every cleaner is background-checked. If anything goes wrong you&apos;re covered. Since 2020 we&apos;ve never had a claim.</p>
             </div>
             <div className="rounded-xl border border-gray-100 p-6 bg-gray-50 flex flex-col">
               <div className="w-12 h-12 rounded-xl bg-brand-green-50 flex items-center justify-center mb-4 text-brand-green">
@@ -383,7 +397,7 @@ export default function DeepCleaningJolietPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div className="text-white">
               <h2 className="text-4xl font-bold mb-3">Book Your Deep Cleaning in Joliet Today</h2>
-              <HeroRating className="mb-6">Trusted by {REVIEW_COUNT} Joliet-area homeowners</HeroRating>
+              <HeroRating className="mb-6">Rated 5.0 by {REVIEW_COUNT} local homeowners</HeroRating>
               <p className="text-white/90 text-lg mb-6 leading-relaxed">
                 Get your free deep cleaning quote for Joliet, IL. We usually respond the same day
                 and every job is backed by our 48-hour satisfaction guarantee.
